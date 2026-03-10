@@ -4,9 +4,11 @@ import * as S from "./style"
 import olhoAberto from "/olho.png"
 import olhoFechado from "/fechar-o-olho.png"
 
-function PasswordInput({ value, onChange }) {
+function PasswordInput({ register, name, watch }) {
 
   const [showPassword, setShowPassword] = useState(false)
+
+  const passwordValue = watch(name) || ""
 
   function togglePassword() {
     setShowPassword(prev => !prev)
@@ -15,15 +17,14 @@ function PasswordInput({ value, onChange }) {
   return (
     <S.InputWrapper>
 
-      <S.Label $active={value.length > 0}>
+      <S.Label $active={passwordValue.length > 0}>
         Senha
       </S.Label>
 
       <S.Input
         type={showPassword ? "text" : "password"}
         placeholder="******"
-        value={value}
-        onChange={onChange}
+        {...register(name)}
       />
 
       <S.ButtonPassword

@@ -77,10 +77,16 @@ p{
 }
 `;
 
+export const Erros = styled.h3`
+font-size: 15px;
+font-weight: 400;
+color: red;
+`;
+
 // ################# LABEL #################
 export const Label = styled.span`
-color: ${({ active }) =>
-    active ? '#98ffbb' : 'white'};
+color: ${({ $active }) =>
+    $active ? '#98ffbb' : 'white'};
 font-weight: bolder;
 width: 66%;
 `;

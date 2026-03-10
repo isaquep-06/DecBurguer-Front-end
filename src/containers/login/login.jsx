@@ -1,12 +1,21 @@
 // ####### React Hooks #######
 import { useState } from "react";
-import { Link } from "react-router-dom"; // Importe o Link
+import { Link } from "react-router-dom";
+
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as yup from 'yup';
+
+// ############## SERVICE #################
+import { api } from "../../services/api";
 
 // ########## COMPONENT ###########
 import PasswordInput from "../../components/PasswordInput/PasswordInput";
 import { Button } from "../../components/Button";
-// ########## HOOkS ###########
+
+// ########## HOOkS PERSONALIZADOS ###########
 import { usePageTitle } from "../../hooks/usePageTitle";
+
 // ####### Style #######
 import * as S from './style'
 
@@ -20,16 +29,42 @@ function Login() {
   const [vEmail, setVEmail] = useState("")
   const [vPassword, setVPassword] = useState("")
 
-  function onInputValue(v) {
+  // Validação dos dados
+  const schema = yup.object({
+    email: yup
+      .string()
+      .required("Email é obrigatório")
+      .email("Digite um email válido"),
 
+    password: yup
+      .string()
+      .required("Senha é obrigatória")
+      .min(6, "Senha precisa ter no mínimo 6 caracteres"),
+  }).required();
+
+
+  // Use form (React hook)
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors }
+  } = useForm({
+    resolver: yupResolver(schema),
+  });
+
+  async function onSubmit(d) {
+    console.log(d)
+    const res = await api.post('/session', {
+      email: d.email,
+      password: d.password
+    })
+
+    console.log(res)
   }
 
-  function onShowPassword() {
-    setShowPassword(prev =>
-      !prev
-    )
-  }
-
+  // Monitoramento do dado recebido.
+  const emailValue = watch('email') || ''
   usePageTitle("Login | DevBurguer")
 
   return (
@@ -55,23 +90,25 @@ function Login() {
             </S.Title>
           </S.DivTitle>
 
-          <S.DivForm>
+          <S.DivForm
+            as="form"
+            onSubmit={handleSubmit((d) => onSubmit(d))} >
             <S.Label
-              active={vEmail.length > 0}
+              $active={emailValue?.length > 0}
             >E-mail</S.Label>
             <S.Input
               type="text"
               placeholder="E-mail"
-              value={vEmail}
-              onChange={(e) => setVEmail(e.target.value)}
+              {...register('email')}
             />
-
+            <S.Erros>{errors?.email?.message}</S.Erros>
             <PasswordInput
-              value={vPassword}
-              onChange={(e) => setVPassword(e.target.value)}
+              register={register}
+              name="password"
+              watch={watch}
             />
-
-            <Button>Entrar</Button>
+            <S.Erros>{errors?.password?.message}</S.Erros>
+            <Button type="submit">Entrar</Button>
             {/* Link para Registro */}
             <p>
               Não tem uma conta? {''}
