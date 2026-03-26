@@ -1,6 +1,8 @@
 // ####### React Hooks #######
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -15,6 +17,7 @@ import { Button } from "../../components/Button";
 
 // ########## HOOkS PERSONALIZADOS ###########
 import { usePageTitle } from "../../hooks/usePageTitle";
+import { useUser } from "../../hooks/UserContext";
 
 // ####### Style #######
 import * as S from './style'
@@ -26,8 +29,10 @@ import olhoAberto from '/olho.png'
 import olhoFechado from '/fechar-o-olho.png'
 
 function Login() {
-  const [vEmail, setVEmail] = useState("")
-  const [vPassword, setVPassword] = useState("")
+
+  const { putUserData } = useUser()
+  // Declaração do useNavigate
+  const navigate = useNavigate()
 
   // Validação dos dados
   const schema = yup.object({
@@ -54,17 +59,34 @@ function Login() {
   });
 
   async function onSubmit(d) {
-    console.log(d)
-    const res = await api.post('/session', {
-      email: d.email,
-      password: d.password
-    })
+    try {
 
-    console.log(res)
+      const res = await api.post('/session', {
+        email: d.email,
+        password: d.password
+      })
+
+      const { data } = res;
+      putUserData(data)
+
+
+      toast.success('Seja bem vindo(a)', {
+        autoClose: 3000,
+      })
+
+
+      setTimeout(() => {
+        navigate('/')
+      }, 3000);
+
+    } catch (err) {
+      console.log(err)
+      toast.error('E-mail ou senha incorretos!')
+    }
   }
 
   // Monitoramento do dado recebido.
-  const emailValue = watch('email') || ''
+
   usePageTitle("Login | DevBurguer")
 
   return (
@@ -93,9 +115,7 @@ function Login() {
           <S.DivForm
             as="form"
             onSubmit={handleSubmit((d) => onSubmit(d))} >
-            <S.Label
-              $active={emailValue?.length > 0}
-            >E-mail</S.Label>
+            <S.Label>E-mail</S.Label>
             <S.Input
               type="text"
               placeholder="E-mail"
@@ -108,16 +128,11 @@ function Login() {
               watch={watch}
             />
             <S.Erros>{errors?.password?.message}</S.Erros>
-            <Button type="submit">Entrar</Button>
+            <Button variant='primary' type="submit">Entrar</Button>
             {/* Link para Registro */}
             <p>
               Não tem uma conta? {''}
-              <Link
-                to="/register"
-                style={{ color: '#9747FF', fontWeight: 'bold', textDecoration: 'none' }}
-              >
-                Cadastre-se
-              </Link>
+              <Link to="/registro">Cadastre-se</Link>
             </p>
 
           </S.DivForm>

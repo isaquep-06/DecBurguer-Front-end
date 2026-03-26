@@ -75,6 +75,12 @@ p{
   text-align: center;
   font-size: 14px;
 }
+
+a{
+  color: #9747FF;
+  font-weight: bold;
+  text-decoration: none;
+}
 `;
 
 export const Erros = styled.h3`

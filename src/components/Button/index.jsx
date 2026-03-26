@@ -1,9 +1,11 @@
 import PropTypes from "prop-types";
 import * as S from './style'
+import { useCart } from "../../hooks/CartContext";
 
-export function Button({ children }) {
+export function Button({ children, variant, product }) {
+  const { putProductsInCart } = useCart()
   return (
-    <S.ContainerButton>
+    <S.ContainerButton onClick={() => putProductsInCart(product)}>
       {children}
     </S.ContainerButton>
   )
@@ -11,4 +13,6 @@ export function Button({ children }) {
 
 Button.prototype = {
   children: PropTypes.string,
+  variant: PropTypes.string,
+  product: PropTypes.object
 }

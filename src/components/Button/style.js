@@ -1,19 +1,45 @@
 import styled from "styled-components";
 
 export const ContainerButton = styled.button`
-    padding: 13px 130px;
-    margin-top: 20px;
+  width: 100%;
+  height: 45px;
 
-    border-radius: 3px;
-    border: none;
+  margin-top: 12px;
 
-    background-color: #d362f0;
-    color: black;
+  border-radius: 10px;
+  border: none;
 
-    font-size: 20px;
-    font-weight: 600;
-    transition: all .3s ease-in;
-    &:hover {
-      transform: translateY(-4px);
-    }
+  background: linear-gradient(135deg, #ff7a00, #ff9f43);
+  color: #fff;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  &:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  img {
+    width: 20px;
+  }
 `;
