@@ -1,16 +1,109 @@
-# React + Vite
+# 🍔 Dev Burguer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web de pedidos de hambúrguer com carrinho de compras, desenvolvida com foco em performance, organização de código e experiência do usuário.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📸 Preview
+![Preview do projeto](./docs/previewLogin.png)
+![Preview do projeto](./docs/previaHome.png)
+![Preview do projeto](./docs/products.png)
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 Tecnologias utilizadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* React
+* Vite
+* JavaScript
+* CSS Modules / Styled Components
+* Context API
+
+---
+
+## ⚙️ Funcionalidades
+
+* 🛒 Adição de produtos ao carrinho
+* ➕ Incremento e decremento de itens
+* ❌ Remoção de produtos
+* 💰 Cálculo automático do total
+* 🔄 Persistência dos dados (LocalStorage)
+* 📱 Interface responsiva
+
+---
+
+## 🧠 Conceitos aplicados
+
+* Gerenciamento de estado global com Context API
+* Componentização e reutilização de código
+* Separação de responsabilidades
+* Organização de pastas escalável
+* Boas práticas com ESLint e Prettier
+
+---
+
+## 📂 Estrutura do projeto
+
+```
+src/
+ ├── assets/
+ ├── components/
+ ├── containers/
+ ├── hooks/
+ ├── routes/
+ └── utils/
+```
+
+---
+
+## ▶️ Como rodar o projeto
+
+```bash
+# Clone o repositório
+git clone https://github.com/isaquep-06/DecBurguer-Front-end.git
+
+# Acesse a pasta
+cd DecBurguer-Front-end
+
+# Instale as dependências
+npm install
+
+# Rode o projeto
+npm run dev
+```
+
+---
+
+## 🌐 Deploy
+
+> ⚠️ Adicione aqui o link quando fizer deploy
+> (ex: Vercel)
+
+---
+
+## 📌 Status do projeto
+
+🚧 Em desenvolvimento
+
+---
+
+## 🎯 Melhorias futuras
+
+* Integração com API real
+* Sistema de autenticação
+* Finalização de pedidos
+* Animações e feedback visual
+* Testes automatizados
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por Isaque
+
+---
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT.
