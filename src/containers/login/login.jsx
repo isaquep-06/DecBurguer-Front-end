@@ -128,7 +128,9 @@ function Login() {
               watch={watch}
             />
             <S.Erros>{errors?.password?.message}</S.Erros>
-            <Button variant='primary' type="submit">Entrar</Button>
+            <div style={{ width: '66%' }}>
+              <Button variant='primary' type="submit">Entrar</Button>
+            </div>
             {/* Link para Registro */}
             <p>
               Não tem uma conta? {''}

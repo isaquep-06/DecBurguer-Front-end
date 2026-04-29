@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
+import { toast } from 'react-toastify'
 
 const CartContext = createContext({})
 
@@ -22,6 +23,7 @@ export const CartProvider = ({ children }) => {
         return prd
       })
 
+      toast.success("Produto adicionado ao carrinho!")
       setCartProducts(newCart)
     } else {
       const newProduct = { ...product, quantity: 1 }

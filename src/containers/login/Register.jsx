@@ -134,7 +134,10 @@ function Register() {
               watch={watch}
             />
             <S.Erros>{errors?.password?.message}</S.Erros>
-            <Button type="submit">Confirmar cadastro</Button>
+            <div style={{ width: '66%' }}>
+
+              <Button type="submit">Confirmar cadastro</Button>
+            </div>
 
             {/* Link para voltar ao Login*/}
             <p><Link to="/login" >Faça login</Link></p>
